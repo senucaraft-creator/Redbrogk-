@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RED BRO GK Sinhala</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #E8001A;
+      --dark-red: #9B0011;
+      --black: #0D0D0D;
+      --off-black: #151515;
+      --white: #F5F5F5;
+      --grey: #888;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .top-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--dark-red), var(--red), #ff4d4d, var(--red));
+      background-size: 200% 100%;
+      animation: barSlide 3s linear infinite;
+      z-index: 100;
+    }
+    @keyframes barSlide {
+      0% { background-position: 0% 0%; }
+      100% { background-position: 200% 0%; }
+    }
+
+    .hero {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 24px 60px;
+    }
+
+    .logo-ring {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--red), var(--dark-red));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 32px;
+      box-shadow: 0 0 60px rgba(232, 0, 26, 0.4);
+      animation: pulse 2.5s ease-in-out infinite;
+      position: relative;
+    }
+    .logo-ring::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px solid rgba(232, 0, 26, 0.3);
+      animation: ringExpand 2.5s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 40px rgba(232, 0, 26, 0.4); }
+      50% { box-shadow: 0 0 80px rgba(232, 0, 26, 0.7); }
+    }
+    @keyframes ringExpand {
+      0%, 100% { transform: scale(1); opacity: 0.4; }
+      50% { transform: scale(1.12); opacity: 0; }
+    }
+
+    .logo-ring svg {
+      width: 52px;
+      height: 52px;
+      fill: white;
+    }
+
+    .channel-name {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(52px, 12vw, 96px);
+      line-height: 0.95;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+    .channel-name span { color: var(--red); }
+
+    .tagline {
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: 48px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--red);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 1px;
+      text-decoration: none;
+      padding: 16px 36px;
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.2s;
+    }
+    .cta-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: white;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .cta-btn:hover { background: #c4001a; }
+    .cta-btn:hover::after { opacity: 0.05; }
+    .cta-btn svg { width: 20px; height: 20px; fill: white; flex-shrink: 0; }
+
+    .arrow-hint {
+      margin-top: 72px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--grey);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      animation: bounceDown 2s ease-in-out infinite;
+    }
+    .arrow-hint svg { width: 18px; height: 18px; stroke: var(--grey); fill: none; }
+    @keyframes bounceDown {
+      0%, 100% { transform: translateY(0); opacity: 0.5; }
+      50% { transform: translateY(8px); opacity: 1; }
+    }
+
+    .info-section {
+      position: relative;
+      z-index: 1;
+      padding: 80px 24px;
+      max-width: 860px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2px;
+    }
+
+    .info-card {
+      background: var(--off-black);
+      padding: 36px 28px;
+      border-top: 2px solid var(--red);
+    }
+    .info-card .label {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 12px;
+    }
+    .info-card .value {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 28px;
+      letter-spacing: 1px;
+    }
+    .info-card .sub {
+      font-size: 12px;
+      color: var(--grey);
+      margin-top: 6px;
+      line-height: 1.6;
+    }
+
+    .cta-band {
+      position: relative;
+      z-index: 1;
+      background: var(--red);
+      padding: 72px 24px;
+      text-align: center;
+    }
+    .cta-band h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(36px, 7vw, 64px);
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+    }
+    .cta-band a {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--black);
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 1px;
+      text-decoration: none;
+      padding: 16px 40px;
+      border-radius: 2px;
+      transition: opacity 0.2s;
+    }
+    .cta-band a:hover { opacity: 0.85; }
+    .cta-band a svg { width: 20px; height: 20px; fill: white; }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      background: var(--off-black);
+      text-align: center;
+      padding: 28px;
+      font-size: 12px;
+      color: var(--grey);
+      letter-spacing: 1px;
+    }
+    footer a { color: var(--red); text-decoration: none; }
+
+    @media (max-width: 480px) {
+      .info-section { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .top-bar, .logo-ring, .logo-ring::before, .arrow-hint { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar"></div>
+
+  <section class="hero">
+    <div class="logo-ring">
+      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+    </div>
+
+    <h1 class="channel-name"><span>Red Bro</span> GK<br>Sinhala</h1>
+    <p class="tagline">General Knowledge · Sinhala</p>
+
+    <a class="cta-btn" href="https://www.youtube.com/@REDBROGK-o5b" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.4 5 12 5 12 5s-4.4 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.3.8C6.8 19 12 19 12 19s4.4 0 7-.2c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.5V9l5.4 2.8-5.4 2.7z"/></svg>
+      Channel Subscribe කරන්න
+    </a>
+
+    <div class="arrow-hint">
+      <span>Scroll</span>
+      <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="6 9 12 15 18 9"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="info-section">
+    <div class="info-card">
+      <div class="label">Channel</div>
+      <div class="value">RED BRO GK</div>
+      <div class="sub">Sinhala භාෂාවෙන් General Knowledge</div>
+    </div>
+    <div class="info-card">
+      <div class="label">Content</div>
+      <div class="value">GK Videos</div>
+      <div class="sub">Quiz, Facts සහ Education Content</div>
+    </div>
+    <div class="info-card">
+      <div class="label">Contact</div>
+      <div class="value">Gmail</div>
+      <div class="sub"><a href="mailto:mrtommyboyofficeil@gmail.com" style="color:#E8001A;text-decoration:none;">mrtommyboyofficeil<br>@gmail.com</a></div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <h2>YouTube Channel<br>Subscribe කරන්න</h2>
+    <a href="https://www.youtube.com/@REDBROGK-o5b" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M21.8 8s-.2-1.4-.8-2c-.8-.8-1.6-.8-2-.9C16.4 5 12 5 12 5s-4.4 0-7 .1c-.4.1-1.2.1-2 .9-.6.6-.8 2-.8 2S2 9.6 2 11.2v1.5c0 1.6.2 3.2.2 3.2s.2 1.4.8 2c.8.8 1.8.8 2.3.8C6.8 19 12 19 12 19s4.4 0 7-.2c.4-.1 1.2-.1 2-.9.6-.6.8-2 .8-2s.2-1.6.2-3.2v-1.5C22 9.6 21.8 8 21.8 8zM9.7 14.5V9l5.4 2.8-5.4 2.7z"/></svg>
+      YouTube බලන්න
+    </a>
+  </section>
+
+  <footer>
+    &copy; 2026 RED BRO GK Sinhala &nbsp;·&nbsp;
+    <a href="https://www.youtube.com/@REDBROGK-o5b" target="_blank">YouTube Channel</a>
+  </footer>
+
+</body>
+</html>
